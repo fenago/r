@@ -1,0 +1,34 @@
+# Core dependencies
+feedparser==6.0.11
+pydantic==2.9.2
+requests==2.32.3
+beautifulsoup4==4.12.3
+readability-lxml==0.8.1
+
+# NLP and embeddings
+sentence-transformers==3.3.1
+rank-bm25==0.2.2
+
+# Clustering and ML
+hdbscan==0.8.40
+scikit-learn==1.6.0
+numpy==2.0.2
+pandas==2.2.3
+
+# Templating
+jinja2==3.1.4
+
+# Visualization (for future sparklines)
+matplotlib==3.9.3
+
+# Local LLM support (optional)
+ollama==0.4.4
+
+# OpenAI API (optional)
+openai==1.58.1
+
+# YAML parsing
+PyYAML==6.0.2
+
+# Progress bars (optional, for better UX)
+tqdm==4.67.1

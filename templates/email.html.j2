@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Sourcing Newsletter</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        h2 {
+            color: #2c3e50;
+            margin-top: 30px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+        .meta {
+            color: #7f8c8d;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        .news-list {
+            margin: 20px 0;
+        }
+        .news-list li {
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+        .news-list li::marker {
+            color: #3498db;
+            font-weight: bold;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+        .delta-positive {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        .delta-negative {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        .delta-neutral {
+            color: #95a5a6;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ecf0f1;
+            font-size: 12px;
+            color: #7f8c8d;
+            text-align: center;
+        }
+        .source-tag {
+            font-size: 11px;
+            color: #7f8c8d;
+        }
+        .highlight {
+            background-color: #fff3cd;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        @media only screen and (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            .container {
+                padding: 15px;
+            }
+            table {
+                font-size: 14px;
+            }
+            th, td {
+                padding: 8px 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌐 Global Sourcing | Plastics, Containers & Freight</h1>
+        <p class="meta">Weekly Intelligence Brief — {{ generated_at }}</p>
+
+        <h2>📰 Top {{ top_n }} News Stories</h2>
+
+        {% if bullets %}
+        <ol class="news-list">
+        {% for bullet in bullets %}
+            <li>{{ bullet }}</li>
+        {% endfor %}
+        </ol>
+        {% else %}
+        <p style="color: #7f8c8d;"><em>No news items available for this period.</em></p>
+        {% endif %}
+
+        <h2>📊 Markets Snapshot</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Metric</th>
+                    <th>Current</th>
+                    <th style="text-align: center;">Δ 7 Days</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for row in markets %}
+                <tr>
+                    <td><strong>{{ row.name }}</strong></td>
+                    <td>{{ row.curr }}</td>
+                    <td style="text-align: center;">
+                        {% if row.delta.startswith('+') %}
+                            <span class="delta-positive">{{ row.delta }}</span>
+                        {% elif row.delta.startswith('-') %}
+                            <span class="delta-negative">{{ row.delta }}</span>
+                        {% else %}
+                            <span class="delta-neutral">{{ row.delta }}</span>
+                        {% endif %}
+                    </td>
+                    <td><span class="source-tag">{{ row.note }}</span></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 5px; margin-top: 30px;">
+            <h3 style="margin-top: 0; color: #2c3e50; font-size: 16px;">💡 Key Focus Areas</h3>
+            <ul style="margin: 10px 0; padding-left: 20px;">
+                <li>Resin pricing trends (PE, PP, PVC, PET, PS)</li>
+                <li>Feedstock costs (crude oil, naphtha, monomers)</li>
+                <li>Ocean freight indices (FBX, WCI)</li>
+                <li>USA-China trade & tariffs</li>
+                <li>Supply chain disruptions & port congestion</li>
+                <li>Sustainability & recycling developments</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <p><strong>Data Sources:</strong> EIA (U.S. Energy Information Administration), FRED (Federal Reserve Economic Data),
+            Freightos Baltic Index (FBX), Drewry World Container Index (WCI), Industry RSS Feeds</p>
+
+            <p style="margin-top: 15px;">
+                <em>Auto-generated by the Sourcing News Pipeline</em><br>
+                For questions or feedback, contact your sourcing team.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

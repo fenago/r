@@ -1,0 +1,36 @@
+# EIA API series for energy/commodity prices (proxies for resin feedstocks)
+eia:
+  brent_crude:
+    series_id: RBRTE
+    name: Brent Crude Oil ($/barrel)
+    frequency: daily
+  wti_crude:
+    series_id: RWTC
+    name: WTI Crude Oil ($/barrel)
+    frequency: daily
+  propane:
+    series_id: W_EPLLPA_PRS_NUS_DPG
+    name: Propane ($/gallon)
+    frequency: weekly
+
+# FRED (St. Louis Fed) series for PPI and economic indicators
+fred:
+  ppi_plastics:
+    series_id: PCU325211325211
+    name: PPI - Plastics Material & Resin
+    frequency: monthly
+  ppi_containers:
+    series_id: PCU326160326160
+    name: PPI - Plastics Bottles & Containers
+    frequency: monthly
+
+# Freight indices (note: these may require scraping or API access)
+freight:
+  fbx:
+    name: Freightos Baltic Index (FBX)
+    url: https://www.freightos.com/freightos-baltic-index/
+    note: Requires Freightos Terminal API for automated access
+  wci:
+    name: Drewry World Container Index
+    url: https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/world-container-index-assessed-by-drewry
+    note: Check terms for scraping; consider data license

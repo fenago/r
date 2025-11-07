@@ -1,0 +1,66 @@
+rss:
+  - https://cen.acs.org/rss.html
+  - https://www.recyclingtoday.com/rss/
+  - https://www.plasticstoday.com/rss.xml
+  - https://www.manufacturingdive.com/feeds/news.xml
+  - https://www.packagingdigest.com/rss.xml
+
+allow_terms:
+  - resin
+  - polyethylene
+  - polypropylene
+  - PVC
+  - PET
+  - HDPE
+  - LDPE
+  - PP
+  - HIPS
+  - polystyrene
+  - tray
+  - container
+  - molding
+  - mould
+  - tooling
+  - injection
+  - thermoform
+  - blow-molding
+  - freight
+  - FBX
+  - WCI
+  - port
+  - tariff
+  - USTR
+  - BIS
+  - China
+  - USA
+  - Mexico
+  - Vietnam
+  - naphtha
+  - ethylene
+  - propylene
+  - cracker
+  - monomer
+  - packaging
+  - pellet
+  - feedstock
+  - bunker
+  - congestion
+  - ILWU
+  - customs
+  - antidumping
+
+deny_terms:
+  - medical device recall
+  - consumer gadget
+  - sports equipment
+  - video game
+  - entertainment
+
+regions:
+  - USA
+  - China
+  - Mexico
+  - Vietnam
+  - SEA
+  - EU
+  - Asia
